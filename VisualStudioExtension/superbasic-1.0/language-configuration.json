@@ -1,0 +1,27 @@
+{
+    "comments": {
+       
+    },
+    // symbols used as brackets
+    "brackets": [
+        ["(", ")"]
+    ],
+    // symbols that are auto closed when typing
+    "autoClosingPairs": [
+        ["(", ")"]
+    ],
+    // symbols that can be used to surround a selection
+    "surroundingPairs": [
+        ["(", ")"]
+    ],
+    "indentationRules": {
+        "increaseIndentPattern": "^\\s*proc\\s+\\w+\\s*\\(.*\\)\\s*$",
+        "decreaseIndentPattern": "^\\s*endproc\\s*$"
+    },
+    "folding": {
+		"markers": {
+			"start": "^\\s*(?i)(proc|for|if|while|repeat)\\b",
+			"end": "^\\s*(?i)(endproc|next|endif|wend|until)\\b"
+		}
+	}
+}

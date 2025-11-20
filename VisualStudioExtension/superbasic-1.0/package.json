@@ -1,0 +1,29 @@
+{
+    "name": "supertbasic",
+    "displayName": "SuperBasic",
+    "description": "Foenix SuperBasic Language",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.62.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [{
+            "id": "superbasic",
+            "aliases": ["Foenix SuperBasic Language", "superbasic"],
+            "extensions": [".bas"],
+            "configuration": "./language-configuration.json"
+        }],
+        "grammars": [{
+            "language": "superbasic",
+            "scopeName": "source.superbasic",
+            "path": "./syntaxes/superbasic.tmLanguage.json"
+        }],
+        "snippets": [{
+            "language": "superbasic",
+            "path": "./snippets/snippets.json"
+        }]
+    }
+}
