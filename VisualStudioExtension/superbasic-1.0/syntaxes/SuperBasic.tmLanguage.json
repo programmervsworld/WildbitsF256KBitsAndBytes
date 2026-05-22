@@ -1,0 +1,214 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SuperBASIC",
+  "scopeName": "source.superbasic",
+  "fileTypes": [
+    "bas",
+    "sb",
+    "sbas",
+    "superbasic"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#line-numbers"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#labels"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#assembly"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "begin": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.superbasic"
+            }
+          },
+          "end": "$",
+          "name": "comment.line.apostrophe.superbasic"
+        },
+        {
+          "begin": "(?i)\\brem\\b",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.rem.superbasic"
+            }
+          },
+          "end": "$",
+          "name": "comment.line.rem.superbasic"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.superbasic"
+            }
+          },
+          "end": "\"(?!\")",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.superbasic"
+            }
+          },
+          "name": "string.quoted.double.superbasic",
+          "patterns": [
+            {
+              "match": "\"\"",
+              "name": "constant.character.escape.quote.superbasic"
+            }
+          ]
+        }
+      ]
+    },
+    "line-numbers": {
+      "patterns": [
+        {
+          "match": "^\\s*(\\d+)",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.line-number.superbasic"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w$#])\\$[0-9a-f]+",
+          "name": "constant.numeric.hex.superbasic"
+        },
+        {
+          "match": "(?<![\\w$#])[-+]?(?:\\d+\\.\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?",
+          "name": "constant.numeric.float.superbasic"
+        },
+        {
+          "match": "(?<![\\w$#])[-+]?\\d+(?:[eE][-+]?\\d+)?",
+          "name": "constant.numeric.integer.superbasic"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "match": "(?i)(^\\s*|(?<=:))(\\.[A-Z_][A-Z0-9_]*)",
+          "captures": {
+            "2": {
+              "name": "entity.name.label.assembly.superbasic"
+            }
+          }
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:abs|alloc|asc|chr\\$|event|frac|get|get\\$|getdate\\$|gettime\\$|hit|inkey|inkey\\$|int|isval|itemcount|itemget\\$|joyb|joyx|joyy|keydown|left\\$|len|max|min|mid\\$|not|peek|peekw|peekl|peekd|playing|rnd|random|right\\$|sgn|spc|str\\$|tile|timer|val)(?=\\s*\\()",
+          "name": "support.function.superbasic"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:if|then|else|endif|for|to|downto|next|repeat|until|while|wend|proc|endproc|local|return|gosub|goto|call|end|stop|run|xload|xgo|try|assert|let|dim|read|data|restore|assemble)\\b",
+          "name": "keyword.control.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:load|save|verify|bload|bsave|dir|drive|new|list)\\b",
+          "name": "keyword.other.storage.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:print|cprint|input|cursor|cls)\\b",
+          "name": "keyword.other.io.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:bitmap|circle|gfx|image|line|palette|plot|rect|sprite|sprites|text|char|tile|tiles)\\b",
+          "name": "keyword.other.graphics.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:memcopy|mdelta|mouse|poke|pokew|pokel|poked|sound|option)\\b",
+          "name": "keyword.other.hardware.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:ping|zap|shoot|explode)\\b",
+          "name": "keyword.other.sound.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:on|off|clear|at|from|here|by|solid|outline|colour|color|draw|rect|poke|image)\\b",
+          "name": "support.constant.modifier.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.superbasic"
+        }
+      ]
+    },
+    "assembly": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|bra|brk|bvc|bvs|clc|cld|cli|clv|cmp|cpx|cpy|dea|dec|dex|dey|eor|ina|inc|inx|iny|jmp|jsr|lda|ldx|ldy|lsr|nop|ora|pha|php|phx|phy|pla|plp|plx|ply|rol|ror|rti|rts|sbc|sec|sed|sei|sta|stp|stx|sty|stz|tax|tay|trb|tsb|tsx|txa|txs|tya|wai)\\b",
+          "name": "keyword.mnemonic.65c02.superbasic"
+        },
+        {
+          "match": "(?i)\\b(?:bbr[0-7]|bbs[0-7]|rmb[0-7]|smb[0-7])\\b",
+          "name": "keyword.mnemonic.65c02.superbasic"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "<<|>>|<=|>=|<>|[+\\-*/\\\\%=<>&^|@!?]",
+          "name": "keyword.operator.superbasic"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.statement.superbasic"
+        },
+        {
+          "match": "[(),;]",
+          "name": "punctuation.separator.superbasic"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "match": "(?i)\\b[A-Z_][A-Z0-9_]*(?:[$#]|\\()?",
+          "name": "variable.other.superbasic"
+        }
+      ]
+    }
+  }
+}

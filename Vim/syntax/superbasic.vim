@@ -1,160 +1,71 @@
+" Vim syntax file
+" Language: SuperBASIC
+" Maintainer: Generated from SuperBasic.sublime-syntax
+
 if exists("b:current_syntax")
-    finish
+  finish
 endif
-" Define syntax groups here
 
-syn case ignore
+syntax case ignore
 
-syntax keyword superbasicProcedure cls
-syntax keyword superbasicStatement proc
-syntax keyword superbasicStatement endproc 
-syntax keyword superbasicConditional if
-syntax keyword superbasicStatement then 
-syntax keyword superbasicStatement endif 
-syntax keyword superbasicStatement else 
-syntax keyword superbasicStatement for 
-syntax keyword superbasicStatement next
-syntax keyword superbasicStatement repeat 
-syntax keyword superbasicStatement until
-syntax keyword superbasicStatement while
-syntax keyword superbasicStatement wend 
-syntax keyword superbasicStatement bload 
-syntax keyword superbasicStatement dim
-syntax keyword superbasicStatement sprite
-syntax keyword superbasicStatement image
-syntax keyword superbasicStatement bitmap 
-syntax keyword superbasicStatement at
-syntax keyword superbasicStatement print 
-syntax keyword superbasicStatement mouse
-syntax keyword superbasicStatement mdelta
-syntax keyword superbasicStatement assert 
-syntax keyword superbasicStatement to
-syntax keyword superbasicStatement downto 
-syntax keyword superbasicStatement bsave
-syntax keyword superbasicStatement call 
-syntax keyword superbasicStatement circle 
-syntax keyword superbasicStatement rect 
-syntax keyword superbasicStatement cprint
-syntax keyword superbasicStatement cursor 
-syntax keyword superbasicStatement end 
-syntax keyword superbasicStatement false
-syntax keyword superbasicStatement gfx 
-syntax keyword superbasicStatement gosub 
-syntax keyword superbasicStatement goto 
-syntax keyword superbasicStatement input 
-syntax keyword superbasicStatement let 
-syntax keyword superbasicStatement line 
-syntax keyword superbasicStatement local 
-syntax keyword superbasicStatement memcopy 
-syntax keyword superbasicStatement option 
-syntax keyword superbasicStatement palette 
-syntax keyword superbasicStatement plot 
-syntax keyword superbasicStatement poke 
-syntax keyword superbasicStatement pokew 
-syntax keyword superbasicStatement pokel 
-syntax keyword superbasicStatement poked 
-syntax keyword superbasicStatement return 
-syntax keyword superbasicStatement setdate 
-syntax keyword superbasicStatement settime 
-syntax keyword superbasicStatement sound 
-syntax keyword superbasicStatement sprites
-syntax keyword superbasicStatement stop
-syntax keyword superbasicStatement text 
-syntax keyword superbasicStatement tile 
-syntax keyword superbasicStatement tiles 
-syntax keyword superbasicStatement try 
-syntax keyword superbasicStatement true 
-syntax keyword superbasicStatement zap 
-syntax keyword superbasicStatement ping 
-syntax keyword superbasicStatement shoot
-syntax keyword superbasicStatement explode 
+syntax match superbasicLineNumber "^\s*\d\+"
 
+syntax region superbasicApostropheComment start="'" end="$" contains=superbasicTodo
+syntax region superbasicRemComment start="\<rem\>" end="$" contains=superbasicTodo
+syntax keyword superbasicTodo TODO FIXME XXX NOTE contained
 
-syntax keyword superbasicProcedure dir
-syntax keyword superbasicProcedure drive 
-syntax keyword superbasicProcedure load 
-syntax keyword superbasicProcedure save 
-syntax keyword superbasicProcedure list 
-syntax keyword superbasicProcedure new 
-syntax keyword superbasicProcedure read 
-syntax keyword superbasicProcedure data 
-syntax keyword superbasicProcedure restore 
-syntax keyword superbasicProcedure xload 
-syntax keyword superbasicProcedure xgo 
-syntax keyword superbasicProcedure run 
-syntax keyword superbasicProcedure verify 
+syntax region superbasicString start=+"+ skip=+""+ end=+"+ contains=superbasicEscapedQuote
+syntax match superbasicEscapedQuote +""+ contained
 
-syntax keyword superbasicFunction abs
-syntax keyword superbasicFunction alloc 
-syntax keyword superbasicFunction asc 
-syntax keyword superbasicFunction chr$ 
-syntax keyword superbasicFunction event 
-syntax keyword superbasicFunction frac 
-syntax keyword superbasicFunction get 
-syntax keyword superbasicFunction get$ 
-syntax keyword superbasicFunction getdate 
-syntax keyword superbasicFunction gettime 
-syntax keyword superbasicFunction hit 
-syntax keyword superbasicFunction inkey 
-syntax keyword superbasicFunction inkey$ 
-syntax keyword superbasicFunction int 
-syntax keyword superbasicFunction isval 
-syntax keyword superbasicFunction itemcount 
-syntax keyword superbasicFunction itemget$ 
-syntax keyword superbasicFunction joyb 
-syntax keyword superbasicFunction joyx 
-syntax keyword superbasicFunction joyy 
-syntax keyword superbasicFunction keydown 
-syntax keyword superbasicFunction left$ 
-syntax keyword superbasicFunction len 
-syntax keyword superbasicFunction max 
-syntax keyword superbasicFunction min 
-syntax keyword superbasicFunction mid$ 
-syntax keyword superbasicFunction not 
-syntax keyword superbasicFunction peek 
-syntax keyword superbasicFunction peekl 
-syntax keyword superbasicFunction peekw
-syntax keyword superbasicFunction peekd 
-syntax keyword superbasicFunction playing 
-syntax keyword superbasicFunction rnd 
-syntax keyword superbasicFunction random 
-syntax keyword superbasicFunction right 
-syntax keyword superbasicFunction sgn 
-syntax keyword superbasicFunction spc 
-syntax keyword superbasicFunction tile 
-syntax keyword superbasicFunction timer 
-syntax keyword superbasicFunction val 
+syntax match superbasicHex "\%(\k\|[$#]\)\@<!\$[0-9a-f]\+"
+syntax match superbasicFloat "\%(\k\|[$#]\)\@<![-+]\?\%(\d\+\.\d*\|\.\d\+\)\%([eE][-+]\?\d\+\)\?"
+syntax match superbasicInteger "\%(\k\|[$#]\)\@<![-+]\?\d\+\%([eE][-+]\?\d\+\)\?"
 
+syntax match superbasicLabel "\%(^\s*\|:\)\zs\.[A-Z_][A-Z0-9_]*"
 
-syn match superbasicNumber "\<\d\+\>"
-syn match superbasicNumber "\<\d\+\.\d*\>"
+syntax match superbasicFunction "\<\%(abs\|alloc\|asc\|chr\$\|event\|frac\|get\|get\$\|getdate\$\|gettime\$\|hit\|inkey\|inkey\$\|int\|isval\|itemcount\|itemget\$\|joyb\|joyx\|joyy\|keydown\|left\$\|len\|max\|min\|mid\$\|not\|peek\|peekw\|peekl\|peekd\|playing\|rnd\|random\|right\$\|sgn\|spc\|str\$\|tile\|timer\|val\)\>\ze\s*("
 
-" String and Character constants
-syn match superbasicSpecial contained "\\\d\d\d\|\\."
-"syn region superbasicString start=+"+ skip=+\\\\\|\\"+ end=+"+ contains=superbasicSpecial
-syn region superbasicString start='"' end='"' contains=superbasicSpecial
-syn region superbasicString start="'" end="'" contains=superbasicSpecial
+syntax keyword superbasicControl if then else endif for to downto next repeat until while wend proc endproc local return gosub goto call end stop run xload xgo try assert let dim read data restore assemble
+syntax keyword superbasicStorage load save verify bload bsave dir drive new list
+syntax keyword superbasicIo print cprint input cursor cls
+syntax keyword superbasicGraphics bitmap circle gfx image line palette plot rect sprite sprites text char tile tiles
+syntax keyword superbasicHardware memcopy mdelta mouse poke pokew pokel poked sound option
+syntax keyword superbasicSound ping zap shoot explode
+syntax keyword superbasicModifier on off clear at from here by solid outline colour color draw rect poke image
+syntax keyword superbasicBoolean true false
 
-syn region superbasicComment start="REM" end="$" contains=superbasicTodo
-syn region superbasicLineNumber start="^\s*\d" end="\s"
-syn match superbasicTypeSpecifier "[a-zA-Z0-9][\$%]"ms=s+1
-" Used with OPEN statement
-syn match superbasicFilenumber "#\d\+"
-syn match superbasicMathsOperator "[<>+\*^/\\=-]| NOT "
-" syn match superbasicMathsOperator "-\|=\|[:<>+\*^/\\]\| AND \| OR "
+syntax keyword superbasicAssembly adc and asl bcc bcs beq bit bmi bne bpl bra brk bvc bvs clc cld cli clv cmp cpx cpy dea dec dex dey eor ina inc inx iny jmp jsr lda ldx ldy lsr nop ora pha php phx phy pla plp plx ply rol ror rti rts sbc sec sed sei sta stp stx sty stz tax tay trb tsb tsx txa txs tya wai
+syntax match superbasicAssembly "\<\%(bbr[0-7]\|bbs[0-7]\|rmb[0-7]\|smb[0-7]\)\>"
 
+syntax match superbasicOperator "<<\|>>\|<=\|>=\|<>\|[+\-*/\\%=<>&^|@!?]"
+syntax match superbasicStatementSeparator ":"
+syntax match superbasicSeparator "[(),;]"
 
-hi link superbasicConditional Conditional
-hi link superbasicStatement Statement
-hi link superbasicProcedure Statement
-hi link superbasicFunction Identifier 
-hi link superbasicNumber Number
-hi link superbasicSpecial Special
-hi link superbasicComment Comment
-hi link superbasicString String
-hi link superbasicLineNumber Comment
-hi link superbasicTypeSpecifier Type
-hi link superbasicFileNumber superBasicTypeSpecifier
-hi superbasicMathsOperator term=bold cterm=bold gui=bold
+syntax match superbasicIdentifier "\<[A-Z_][A-Z0-9_]*\%([$#]\|(\)\?"
+
+highlight default link superbasicApostropheComment Comment
+highlight default link superbasicRemComment Comment
+highlight default link superbasicTodo Todo
+highlight default link superbasicString String
+highlight default link superbasicEscapedQuote SpecialChar
+highlight default link superbasicLineNumber LineNr
+highlight default link superbasicHex Number
+highlight default link superbasicFloat Float
+highlight default link superbasicInteger Number
+highlight default link superbasicLabel Label
+highlight default link superbasicFunction Function
+highlight default link superbasicControl Statement
+highlight default link superbasicStorage Keyword
+highlight default link superbasicIo Keyword
+highlight default link superbasicGraphics Keyword
+highlight default link superbasicHardware Keyword
+highlight default link superbasicSound Keyword
+highlight default link superbasicModifier Constant
+highlight default link superbasicBoolean Boolean
+highlight default link superbasicAssembly Keyword
+highlight default link superbasicOperator Operator
+highlight default link superbasicStatementSeparator Delimiter
+highlight default link superbasicSeparator Delimiter
+highlight default link superbasicIdentifier Identifier
 
 let b:current_syntax = "superbasic"
